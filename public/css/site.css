@@ -44,10 +44,19 @@
   --ui-font:
     "Segoe UI", "Segoe UI Variable", "Selawik", "Noto Sans", Tahoma, sans-serif;
   --w7-font: 9pt var(--ui-font);
+  --bar:40px;
 }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 body {
   font-family: var(--ui-font);
   font-size: 9pt;
   font-weight: 400;
+  margin: 0; /* change this if needed */
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: 1fr var(--bar);
+  background: linear-gradient(160deg, #1d5f9e, #6fb7dd);
+  overflow: hidden;
 }
