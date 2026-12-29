@@ -1,0 +1,53 @@
+@import url("/vendor/7.css") layer(win7);
+
+@font-face {
+  font-family: "Selawik";
+  src: url("/vendor/fonts/selawkl.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Selawik";
+  src: url("/vendor/fonts/selawksl.woff2") format("woff2");
+  font-weight: 350;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Selawik";
+  src: url("/vendor/fonts/selawk.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Selawik";
+  src: url("/vendor/fonts/selawksb.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Selawik";
+  src: url("/vendor/fonts/selawkb.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ui-font:
+    "Segoe UI", "Segoe UI Variable", "Selawik", "Noto Sans", Tahoma, sans-serif;
+  --w7-font: 9pt var(--ui-font);
+}
+
+body {
+  font-family: var(--ui-font);
+  font-size: 9pt;
+  font-weight: 400;
+}
