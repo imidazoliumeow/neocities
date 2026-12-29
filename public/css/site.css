@@ -56,7 +56,31 @@ body {
   margin: 0; /* change this if needed */
   height: 100dvh;
   display: grid;
-  grid-template-rows: 1fr var(--bar);
-  background: linear-gradient(160deg, #1d5f9e, #6fb7dd);
+  grid-template-rows: 1fr var(--bar); /*toolbar heights stupidly hacked*/
+  background: url("/img/wallpaper.jpg");
   overflow: hidden;
 }
+.desktop { position: relative; overflow: hidden; }
+.icons {
+  position:absolute;
+  inset:16px auto auto 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 96px); /* CHANGE THE 3 IF YOU WANT MORE ICONS PER ROW */
+}
+.icons.right { inset: 16px 160px auto auto;}
+.icon{
+  all:unset;
+  position:relative;
+  display:grid;
+  justify-items:center;
+  gap: 4px;
+  padding: 6px;
+  color: #fff;
+  text-shadow: 1px 2px 3px #000;
+
+}
+
+.icon::before, .icon::after { content: none; } /* does nothing for icons on left side but it un-styles the icons on the right side because 7.css autostyles them in the layer above */
+.icon:hover, .icon:focus-visible { background: #fff3; outline: 1px solid #fff8; }
+.icon img { width: 72px; height: 72px; }
+
