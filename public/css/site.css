@@ -136,6 +136,7 @@ body {
   min-height: 0;
   display: flex;
   flex-direction: column;
+  padding-top:0px;
   padding-left: 5px;
   padding-right: 5px;
 }
@@ -145,20 +146,50 @@ body {
 
 /* 7.css expects menubar labels directly in the <li role="menuitem" tabindex="0">.
    Ours wrap the label in a <button data-note="…">, so strip the 7.css push-button
-   chrome and let the button fill the item; 7.css's li:hover / li:focus-within
-   then supplies the Win7 blue highlight. */
+   chrome and let the button fill the item. */
 .win [role="menubar"] > [role="menuitem"] {
   padding: 0;
 }
+/* 7.css highlights a menuitem with a flat #39f fill and white text.
+   Win7's Aero menu bar instead draws a pale blue gradient box with a thin
+   border and keeps the text dark, so neutralise the layer's highlight and
+   draw the box ourselves on a pseudo-element (inset 2px from the item edges,
+   behind the text — the button's z-index:0 keeps the -1 pseudo above the
+   menubar background). */
+.win [role="menubar"] > [role="menuitem"]:hover,
+.win [role="menubar"] > [role="menuitem"]:focus-within {
+  background: transparent;
+  color: inherit;
+}
 .win [role="menubar"] > [role="menuitem"] > button {
   all: unset;
+  position: relative;
+  z-index: 0;
   display: block;
-  padding: 6px 10px; /* same padding 7.css gives a bare menuitem */
+  padding: 1px 10px;
   cursor: default;
 }
 .win [role="menubar"] > [role="menuitem"] > button::before,
 .win [role="menubar"] > [role="menuitem"] > button::after {
   content: none; /* 7.css button gloss pseudo-elements */
+}
+.win [role="menubar"] > [role="menuitem"] > button:hover::after,
+.win [role="menubar"] > [role="menuitem"] > button:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  /* 7.css's button:after sets width/height:100%, opacity:0, transition — undo those */
+  width: auto;
+  height: auto;
+  opacity: 1;
+  transition: none;
+  z-index: -1;
+  border-radius: 3px;
+  background: linear-gradient(#fdfefe, #e8f3f4 45%, #d1dddf);
+  box-shadow:
+    0 0 0 1px #b5c1cc,
+    inset 0 1px 0 #fff;
+  pointer-events: none;
 }
 .start {
   all: unset;
@@ -226,3 +257,202 @@ body {
   flex: none;
   resize: none;
 }
+
+
+/* STUFF FOR EXPLORER SITES */
+
+.explorer {
+  --line: #d6e5f5;
+  --ink: #1e395b;
+  --pick: linear-gradient(#f2f8fe, #cfe4fa);
+  --pick-line: #84acdd;
+
+  display: grid;
+  grid-template-rows: auto auto 1fr;      /* title strip, nav row, panes */
+  min-height: 0;
+  border-radius: 0;
+}
+.explorer::before, .explorer::after, .explorer > .title-bar { border-radius: 0; }
+
+/* The explorer fills the page, so 7.css's 60% pink glass tint reads as a solid
+   frame; lighten it so the blurred wallpaper shows through like the other glass windows. */
+.explorer::before { opacity: 0.35; }
+
+
+
+
+/* EXPLORER */
+.nav-row {
+  display: flex; align-items: center; gap: 6px;
+  padding: 0 8px 8px;
+}
+
+.arrows {
+  --state: 1;
+  display: flex; align-items: flex-start;
+  box-sizing: border-box; width: 70px; height: 29px; padding: 1px 0 0 1px;
+  background: url("/img/explorer/explorer-tray.png") calc(var(--state) * -70px) 0;
+}
+.arrows:has(.recent:hover, .recent:focus-visible) { --state: 2; }
+.arrows:has(.recent:active), .arrows:has(:popover-open) { --state: 3; }
+
+.orb, .recent, .refresh { all: unset; }
+.orb::before, .orb::after, .recent::before, .recent::after,
+.refresh::before, .refresh::after { content: none; }
+
+.orb {
+  --row: 0;
+  width: 27px; height: 27px;
+  background: url("/img/explorer/explorer-nav.png") calc(var(--column) * -27px) calc(var(--row) * -27px);
+}
+#back { --column: 0; }
+#forward { --column: 1; }
+.orb:hover, .orb:focus-visible { --row: 1; }
+.orb:active { --row: 2; }
+.orb:disabled { --row: 3; }
+.recent { width: 15px; height: 27px; }
+
+#recent {
+  position: fixed; inset: 58px auto auto 8px;
+  min-width: 180px; margin: 0; padding: 2px;
+  background: #f1f1f1; border: 1px solid #979797;
+  box-shadow: 3px 3px 3px #0006;
+}
+#recent a {
+  display: block; padding: 4px 12px 4px 30px;
+  color: #000; border: 1px solid transparent; border-radius: 3px;
+}
+#recent a:hover, #recent a:focus-visible {
+  text-decoration: none; outline: none;
+  background: linear-gradient(#f2f6fb, #e2ecf7); border-color: #aecff7;
+}
+#recent a[aria-current] { background: url("/img/explorer/explorer-tick.png") 7px center no-repeat; }
+
+.refresh {
+  width: 24px; height: 24px; margin-left: auto;
+  background: url("/img/explorer/explorer-refresh.png") center no-repeat;
+}
+.refresh:hover, .refresh:focus-visible { background-color: #cfe4fa; }
+
+.up { display: grid; padding: 4px; }
+.up svg { width: 16px; fill: none; stroke: #1f6fd0; stroke-width: 2.5; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff); }
+
+.address {
+  flex: 1; min-width: 0;
+  display: flex; align-items: center;
+  height: 26px; margin: 0 4px; padding-left: 6px;
+  background: #ffffffbf;
+  border: 1px solid #0006;
+  box-shadow: inset 0 0 0 1px #fff8;
+}
+.address:hover { background: #fff; }
+.address img { width: 16px; height: 16px; margin-right: 2px; }
+.address a { padding: 4px 6px; color: #000; line-height: 16px; }
+.address a:hover { background: var(--pick); text-decoration: none; }
+.address a + a::before { content: "▸"; margin: 0 8px 0 -2px; color: #555; }
+
+.panes {
+  display: grid;
+  grid-template: auto 1fr auto / 220px 1fr;
+  min-height:0;
+  background:white;
+
+
+}
+
+.commands, .details {
+  grid-column: 1/ -1;
+}
+.panes aside, .files { overflow: auto; min-height: 0; }
+.panes aside { border-right: 1px solid var(--line); }
+.commands { display: flex; gap: 4px; padding: 3px 8px; background: linear-gradient(#fafcff, #e6f0fa 49%, #dce6f4 50%, #dde9f7);
+  border-bottom: 1px solid #a9bfd8; }
+.commands button {
+  all: unset;
+  padding: 4px 10px;
+  color: var(--ink);
+  border: 1px solid transparent; border-radius: 3px;
+}
+
+.commands button::before, .commands button::after { content: none; }
+.commands button:hover, .commands button:focus-visible { background: #fffa; border-color: #a9bfd8; }
+.commands [aria-pressed="true"] { background: #c8d9ee; border-color: #8ba9cb; }
+.commands [data-set="view:tiles"] { margin-left: auto; }
+.commands [data-set^="view"]::before {
+  content: "";
+  display: inline-block; position: static;
+  width: 16px; height: 16px; margin-right: 6px; vertical-align: -4px;
+  opacity: 1; border-radius: 0; box-shadow: none;
+  background: url("/img/explorer/explorer-views.png") calc(var(--view) * -16px) 0;
+}
+.commands [data-set="view:tiles"] { --view: 6; }
+.commands [data-set="view:list"] { --view: 5; }
+
+
+.details {
+  display: flex;
+  align-items: center; gap: 16px;
+  color: var(--ink);
+  background: #f1f5fb;
+  border:0; border-top: 1px solid var(--line);
+  box-shadow: none;
+}
+.details::before { content: none; }
+.details img { width: 48px; height: 48px; }
+
+#tree summary { display: block; }
+#tree a {
+  display: flex; align-items: center; gap: 6px;
+  padding: 3px 6px;
+  border: 1px solid transparent; border-radius: 3px;
+}
+#tree a:hover { background: linear-gradient(#fafcfe, #ebf3fd); border-color: #b8d6fb; }
+#tree a[aria-current] { background: var(--pick); border-color: var(--pick-line); }
+#tree img { width: 16px; height: 16px; object-fit: contain; }
+#tree li { margin-top: 1px; }
+.files {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(270px, (100% - 8px) / 3)), 1fr));
+  align-content: start;
+  gap: 4px; padding: 12px;
+}
+.file {
+  display: grid;
+  grid-template: "thumb name" auto "thumb desc" 1fr "thumb date" auto / 56px 1fr;
+  column-gap: 10px;
+  padding: 6px;
+  color: #000;
+  border: 1px solid transparent; border-radius: 3px;
+}
+.file:hover, .file:focus-visible {
+  color: #000; text-decoration: none; outline: none;
+  background: var(--pick);
+  border-color: var(--pick-line);
+  box-shadow: inset 0 0 0 1px #fff9;
+}
+.file b { grid-area: name; font-weight: 400; overflow-wrap: anywhere; }
+.file small { grid-area: desc; font-size: 8.5pt; color: #6d6d6d; }
+.file time { grid-area: date; font-size: 8.5pt; color: #6d6d6d; justify-self: end; }
+.file i { display: none; }
+
+.thumb { grid-area: thumb; position: relative; width: 56px; height: 56px; }
+.thumb img { width: 100%; height: 100%; object-fit: contain; }
+.thumb[data-badge]::after {
+  content: attr(data-badge);
+  position: absolute; right: 2px; bottom: 6px;
+  padding: 0 3px;
+  font: 700 8pt/12px var(--ui-font); color: #fff;
+  background: #d32f2f; border: 1px solid #fff;
+}
+
+.files.list { grid-template-columns: 1fr; gap: 0; }
+.list .file {
+  grid-template: "thumb name date type desc" auto / 20px minmax(120px, 2fr) 90px 120px 3fr;
+  align-items: center;
+  padding: 3px 6px;
+}
+.list .file b, .list .file small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.list .file i { display: block; grid-area: type; font-style: normal; font-size: 8.5pt; color: #6d6d6d; }
+.list .file time { justify-self: start; }
+.list .thumb { width: 16px; height: 16px; }
+.list .thumb::after { display: none; }
