@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Windows Media Player</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="wmp">
+
+  <div id="playlistDrawer">
+    <div class="skin drawer_right_tile"></div>
+    <div class="skin drawer_right_top"></div>
+    <div class="skin drawer_right_bottom"></div>
+    <div id="playlist">
+      <table>
+        <tr class="playing"><td>Like Humans Do</td><td>3:53</td></tr>
+        <tr><td>Beethoven's Symphony No. 9 (Scherzo)</td><td>1:11</td></tr>
+        <tr><td>New Stories (Highway Blues)</td><td>1:33</td></tr>
+      </table>
+    </div>
+    <input type="checkbox" id="playlistToggle" title="Open/Close playlist">
+  </div>
+
+  <div id="settingsDrawer">
+    <div class="skin drawer_bottom"></div>
+    <input type="checkbox" id="settingsToggle" title="Open/Close settings">
+    <div id="settingsTab">
+
+      <div id="SRSSettings" hidden>
+        <input type="range" id="truBass" class="h" min="0" max="100" value="50" title="TruBass">
+        <span class="small" style="left:26px;top:15px">TruBass</span>
+        <input type="range" id="wowLevel" class="h" min="0" max="100" value="50" title="WOW Effect">
+        <span class="small" style="left:26px;top:45px">WOW Effect</span>
+        <input type="checkbox" id="srsOnOffButton" class="onoff" title="SRS WOW Effects">
+        <span id="srsOnOffLabel" class="onofflabel"></span>
+        <span id="srsLogo" role="img" aria-label="SRS WOW"></span>
+        <button id="nextSpeakerSize" class="right" title="Next speaker size"></button>
+        <span id="srsSpeakerList">Normal Speakers</span>
+      </div>
+
+      <div id="AudioSettings">
+        <input type="range" id="equalizer1" class="v" min="-14" max="14" value="6" title="31 Hz" style="left:4px">
+        <input type="range" id="equalizer2" class="v" min="-14" max="14" value="5" title="62 Hz" style="left:22px">
+        <input type="range" id="equalizer3" class="v" min="-14" max="14" value="3" title="125 Hz" style="left:40px">
+        <input type="range" id="equalizer4" class="v" min="-14" max="14" value="0" title="250 Hz" style="left:58px">
+        <input type="range" id="equalizer5" class="v" min="-14" max="14" value="-2" title="500 Hz" style="left:76px">
+        <input type="range" id="equalizer6" class="v" min="-14" max="14" value="-2" title="1 kHz" style="left:94px">
+        <input type="range" id="equalizer7" class="v" min="-14" max="14" value="0" title="2 kHz" style="left:112px">
+        <input type="range" id="equalizer8" class="v" min="-14" max="14" value="3" title="4 kHz" style="left:130px">
+        <input type="range" id="equalizer9" class="v" min="-14" max="14" value="5" title="8 kHz" style="left:148px">
+        <input type="range" id="equalizer10" class="v" min="-14" max="14" value="6" title="16 kHz" style="left:166px">
+        <input type="checkbox" id="eqOnOffButton" class="onoff" title="Equalizer" checked>
+        <span id="eqOnOffLabel" class="onofflabel"></span>
+        <button id="nextPreset" class="right" title="Next preset"></button>
+        <span id="eqSettingsList">Custom</span>
+      </div>
+
+      <div id="VideoSettings" hidden>
+        <span class="icon brightness"></span>
+        <input type="range" id="vidBright" class="h" min="-127" max="127" value="0" title="Brightness">
+        <span class="small" style="left:26px;top:15px">Brightness</span>
+        <span class="icon contrast"></span>
+        <input type="range" id="vidContrast" class="h" min="-127" max="127" value="0" title="Contrast">
+        <span class="small" style="left:126px;top:15px">Contrast</span>
+        <span class="icon hue"></span>
+        <input type="range" id="vidHue" class="h" min="-127" max="127" value="0" title="Hue">
+        <span class="small" style="left:26px;top:45px">Hue</span>
+        <span class="icon saturation"></span>
+        <input type="range" id="vidSat" class="h" min="-127" max="127" value="0" title="Saturation">
+        <span class="small" style="left:126px;top:45px">Saturation</span>
+        <button id="videoResetButton" class="onoff" title="Reset video settings"></button>
+      </div>
+
+      <button id="prevTab" class="left" title="Previous setting"></button>
+      <button id="nextTab" class="right" title="Next setting"></button>
+      <span id="tabTitle">Graphic Equalizer</span>
+    </div>
+  </div>
+
+  <div id="playerView">
+    <div class="skin left_tile"></div>
+    <div class="skin bottom_tile"></div>
+    <div class="skin right_tile"></div>
+    <div class="skin top_tile"></div>
+    <div class="skin bg_topleft"></div>
+    <div class="skin bg_topright"></div>
+    <div class="skin bg_bottomleft"></div>
+    <div class="skin bg_bottomright"></div>
+
+    <div id="svScreen">
+      <video id="video1" hidden></video>
+      <div id="svVisual">
+        <canvas id="myeffect" width="280" height="166"></canvas>
+        <div id="playlistArtist">David Byrne</div>
+        <div id="trackname">Like Humans Do</div>
+        <button id="PrevViz" class="left" title="Previous visualization"></button>
+        <button id="NextViz" class="right" title="Next visualization"></button>
+        <span id="VizTitle">Bars and Waves: Ocean Mist</span>
+      </div>
+    </div>
+
+    <button id="brand" title="Media Information"></button>
+    <input type="checkbox" id="shuffle" title="Shuffle">
+    <select id="playlistDropDown" title="Playlist">
+      <option>Sample Playlist</option>
+      <option>All Music</option>
+    </select>
+    <button id="min" title="Minimize"></button>
+    <button id="close" title="Close"></button>
+
+    <div id="transportcontrols">
+      <span id="metadata">Paused</span>
+      <span id="tracktime">01:12</span>
+      <button id="play" title="Play"></button>
+      <button id="pause" title="Pause" hidden></button>
+      <button id="stop" title="Stop"></button>
+      <input type="range" id="seek" min="0" max="100" value="31" title="Seek">
+      <input type="checkbox" id="mute" title="Mute">
+      <input type="range" id="volume" min="0" max="100" value="70" title="Volume">
+      <button id="prev" title="Previous"></button>
+      <button id="rew" title="Rewind"></button>
+      <button id="ffwd" title="Fast Forward"></button>
+      <button id="next" title="Next"></button>
+      <button id="toggle" title="Return to Full Mode"></button>
+      <div id="size"></div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
