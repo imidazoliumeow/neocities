@@ -118,6 +118,8 @@ body {
   height: 72px;
 }
 
+
+.win:not(.active) { filter: grayscale(0.6)  blur(1px);}
 .window {
   --w7-w-bg: #c75c9c;
 }
@@ -139,6 +141,8 @@ body {
   padding-top:0px;
   padding-left: 5px;
   padding-right: 5px;
+
+
 }
 .win.maximised {
   border-radius: 0;
@@ -471,3 +475,6 @@ body {
 /* the artwork sits higher inside these two PNGs than in computer/media-player — nudge to centre */
 .page-tab img[src$="/notepad.png"] { transform: translateY(1px); }
 .page-tab img[src$="/windows-explorer.png"] { transform: translateY(2px); }
+
+
+
