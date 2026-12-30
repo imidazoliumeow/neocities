@@ -12,7 +12,7 @@
     <main class="desktop">
       <!--  WINDOWS ARE   LEFT TOP WIDTH HEIGHT / OPEN MIN MAX . dataopen TRUE -->
       <!-- win CUSTOM FOR RENDERING "window" 7.css-->
-      <section class="window win glass" id="notepad" data-rect="400 200 1000 580" data-open="">
+      <section class="window win glass" id="notepad" data-title="welcome.txt - Notepad" data-rect="400 200 1000 580" data-open="">
         <div class="title-bar" data-drag="">
           <div class="title-bar-text">welcome.txt - Notepad</div>
           <div class="title-bar-controls">
@@ -30,7 +30,7 @@
         </div>
       </section>
 
-      <section class="window win glass" id="music" data-rect="400 200 250 271" data-open="">
+      <section class="window win glass" id="music" data-title="Windows Media Player" data-rect="400 200 250 271" data-open="">
         <div class="title-bar" data-drag="">
           <div class="title-bar-text">Windows Media Player</div>
           <div class="title-bar-controls">
@@ -78,7 +78,7 @@
         style="
           position: fixed;
           bottom: -28px;
-          left: 10%;
+          left: 30%;
           width: 200px;
           height: auto;
           z-index: 100;
@@ -111,9 +111,9 @@
     </div>
 
     <div class="taskbar">
-      <button class="start">start</button>
+      <button class="start"><img src="/img/kagamicon.png" alt="" /></button>
       <span id="tasks"></span>
-      <button class="tray">clock</button>
+
     </div>
   </body>
 </html>

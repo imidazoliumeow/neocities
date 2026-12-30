@@ -101,13 +101,31 @@ function run(name, id) {
   actions[name](id);
   commit();
 }
+const MOVE = [1, 1, 0, 0];
 
+const GRIPS = {
+  n: [0, 1, 0, -1],
+  s: [0, 0, 0, 1],
+  e: [0, 0, 1, 0],
+  w: [1, 0, -1, 0],
+  ne: [0, 1, 1, -1],
+  nw: [1, 1, -1, -1],
+  se: [0, 0, 1, 1],
+  sw: [1, 0, -1, 1],
+};
 for (const [id, el] of els) {
   for (const button of el.querySelectorAll("[data-do]")) {
     button.onclick = () => run(button.dataset.do, id);
   }
 
-  el.querySelector("[data-drag]").onpointerdown = (e) => drag(e, id);
+  el.querySelector("[data-drag]").onpointerdown = (e) => drag(e, id, MOVE);
+
+  for (const [name, multipliers] of Object.entries(GRIPS)) {
+    const grip = document.createElement('i');
+    grip.className = `grip ${name}`;
+    grip.onpointerdown = e => drag(e, id, multipliers);
+    el.append(grip);
+  }
   el.addEventListener("pointerdown", () => {
     if (id === focused()) return;
     raise(id);
@@ -118,26 +136,55 @@ for (const icon of document.querySelectorAll("[data-opens]")) {
   icon.onclick = () => run("open", icon.dataset.opens);
 }
 
+
+
+const taskButtons = new Map();
+for (const [id, el] of els) {
+  const button = document.createElement('button');
+  button.className = 'task';
+  button.textContent = el.dataset.title;
+  button.onclick = () => run(id === focused() ? 'minimise' : 'open', id);
+  tasks.append(button);
+  taskButtons.set(id, button);
+}
 // wm.state.win.notepad has {x,y,w,h,open,min,max} edit this in console then render
 //  wm.clearAll(); location.reload()
 addEventListener("resize", render);
 window.wm = { state, render, clearAll };
 render();
 
+
+
+
+function limit(d, sign, size, min) {
+  if (sign > 0) return Math.max(d, min - size);
+  if (sign < 0) return Math.min(d, size - min);
+  return d;
+}
+
+
+
 //bullshit fix this
-function drag(e, id) {
+//using the same function for drag and move
+function drag(e, id, [mx, my, mw, mh]) {
   if (e.button !== 0 || state.win[id].max || e.target.closest("button, input, select, table")) return;
 
-  const handle = e.currentTarget;
+   const handle = e.currentTarget;
   const from = fit(state.win[id]);
+  const [minW, minH] = (els.get(id).dataset.min ?? '220 120').split(' ').map(Number);
   const startX = e.clientX;
   const startY = e.clientY;
-
-  handle.setPointerCapture(e.pointerId); // ← capture: keeps events coming + ends with lostpointercapture
+  handle.setPointerCapture(e.pointerId);
 
   function move(e) {
-    state.win[id].x = from.x + (e.clientX - startX);
-    state.win[id].y = from.y + (e.clientY - startY);
+    const dx = limit(e.clientX - startX, mw, from.w, minW);
+    const dy = limit(e.clientY - startY, mh, from.h, minH);
+    Object.assign(state.win[id], {
+      x: from.x + mx * dx,
+      y: from.y + my * dy,
+      w: from.w + mw * dx,
+      h: from.h + mh * dy,
+    });
     render();
   }
   function stop() {

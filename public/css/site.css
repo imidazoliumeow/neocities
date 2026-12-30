@@ -136,6 +136,23 @@ body {
 .win.maximised {
   border-radius: 0;
 }
+.start {
+  all: unset;
+  display: flex;
+  margin-left: 10px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+.start::before,
+.start::after {
+  content: none;
+}
+.start img {
+  display: block;
+
+  width: 32px;
+  height: 32px;
+}
 
 .taskbar {
   display: flex;
