@@ -1,8 +1,8 @@
-import {load, save, clearAll} from './store.js';
+import { load, save, clearAll } from "./store.js";
 
-const desktop = document.querySelector('.desktop');
-const tasks = document.querySelector('#tasks');
-const els = new Map([...document.querySelectorAll('.win')].map(el => [el.id, el]));
+const desktop = document.querySelector(".desktop");
+const tasks = document.querySelector("#tasks");
+const els = new Map([...document.querySelectorAll(".win")].map((el) => [el.id, el]));
 
 // looks like
 /*
@@ -15,19 +15,18 @@ const els = new Map([...document.querySelectorAll('.win')].map(el => [el.id, el]
   */
 console.log(els);
 
-const saved = load('windows', { win: {}, order: [] });
+const saved = load("windows", { win: {}, order: [] });
 const state = {
-  win: Object.fromEntries([...els].map(([id, el]) => {
-    const [x, y, w, h] = el.dataset.rect.split(' ').map(Number);
-    const defaults = { x, y, w, h, open: 'open' in el.dataset, min: false, max: false };
-    return [id, { ...defaults, ...saved.win[id] }];
-  })),
-  order: [
-    ...saved.order.filter(id => els.has(id)),
-    ...[...els.keys()].filter(id => !saved.order.includes(id)),
-  ],
+  win: Object.fromEntries(
+    [...els].map(([id, el]) => {
+      const [x, y, w, h] = el.dataset.rect.split(" ").map(Number);
+      const defaults = { x, y, w, h, open: "open" in el.dataset, min: false, max: false };
+      return [id, { ...defaults, ...saved.win[id] }];
+    }),
+  ),
+  order: [...saved.order.filter((id) => els.has(id)), ...[...els.keys()].filter((id) => !saved.order.includes(id))],
 };
-console.log(state)
+console.log(state);
 // so state looks like this:
 // {
 //   win: {
@@ -43,48 +42,58 @@ console.log(state)
 //order is basically a stack
 
 const clamp = (v, lo, hi) => Math.max(Math.min(v, hi), lo);
-const visible = id => state.win[id].open && !state.win[id].min;
+const visible = (id) => state.win[id].open && !state.win[id].min;
 const focused = () => state.order.findLast(visible);
 
-function fit({x,y,w,h,max}) {
+function fit({ x, y, w, h, max }) {
   const W = desktop.clientWidth;
   const H = desktop.clientHeight;
   if (max) return { x: 0, y: 0, w: W, h: H };
-  return { x: clamp(x, 80 - w, W - 80), y: clamp(y, 0, H - 30), w, h };}
+  return { x: clamp(x, 80 - w, W - 80), y: clamp(y, 0, H - 30), w, h };
+}
 
-const layers = 10 //SUBLAYERS
-function render(){
+const layers = 10; //SUBLAYERS
+function render() {
   const front = focused();
   for (const [id, el] of els) {
-    const w = state.win[id], r=fit(w);
-    el.style.left = r.x + 'px';
-    el.style.top = r.y + 'px';
-    el.style.width = r.w + 'px';
-    el.style.height = r.h + 'px';
-    el.classList.toggle('active', id === front);
-    el.classList.toggle('maximised', w.max);
+    const w = state.win[id],
+      r = fit(w);
+    el.style.left = r.x + "px";
+    el.style.top = r.y + "px";
+    el.style.width = r.w + "px";
+    el.style.height = r.h + "px";
+    el.classList.toggle("active", id === front);
+    el.classList.toggle("maximised", w.max);
     el.hidden = !visible(id);
     const maxButton = el.querySelector('[data-do="maximise"]');
-    if (maxButton) maxButton.ariaLabel = w.max ? 'Restore' : 'Maximize';
-    el.style.zIndex = layers+state.order.indexOf(id);
+    if (maxButton) maxButton.ariaLabel = w.max ? "Restore" : "Maximize";
+    el.style.zIndex = layers + state.order.indexOf(id);
   }
 }
 
-
-
 // moves to TOP!!! OF STACK
 function raise(id) {
-  state.order = [...state.order.filter(other => other !== id), id];
+  state.order = [...state.order.filter((other) => other !== id), id];
 }
 const actions = {
-  open(id) { state.win[id].open = true; state.win[id].min = false; raise(id); },
-  close(id) { state.win[id].open = false; },
-  minimise(id) { state.win[id].min = true; },
-  maximise(id) { state.win[id].max = !state.win[id].max; }
-}
-function commit(){
+  open(id) {
+    state.win[id].open = true;
+    state.win[id].min = false;
+    raise(id);
+  },
+  close(id) {
+    state.win[id].open = false;
+  },
+  minimise(id) {
+    state.win[id].min = true;
+  },
+  maximise(id) {
+    state.win[id].max = !state.win[id].max;
+  },
+};
+function commit() {
   render();
-  save('windows', state);
+  save("windows", state);
 }
 // worst shit ever spam commit on every event
 function run(name, id) {
@@ -93,49 +102,49 @@ function run(name, id) {
   commit();
 }
 
-
-
-
 for (const [id, el] of els) {
-  for (const button of el.querySelectorAll('[data-do]')) {
-    button.onclick = () => run(button.dataset.do, id);}
+  for (const button of el.querySelectorAll("[data-do]")) {
+    button.onclick = () => run(button.dataset.do, id);
+  }
 
-
-    el.querySelector('[data-drag]').onpointerdown = e => drag(e, id);
+  el.querySelector("[data-drag]").onpointerdown = (e) => drag(e, id);
+  el.addEventListener("pointerdown", () => {
+    if (id === focused()) return;
+    raise(id);
+    commit();
+  });
 }
-for (const icon of document.querySelectorAll('[data-opens]')) {
-  icon.onclick = () => run('open', icon.dataset.opens);
+for (const icon of document.querySelectorAll("[data-opens]")) {
+  icon.onclick = () => run("open", icon.dataset.opens);
 }
 
 // wm.state.win.notepad has {x,y,w,h,open,min,max} edit this in console then render
 //  wm.clearAll(); location.reload()
-addEventListener('resize', render);
+addEventListener("resize", render);
 window.wm = { state, render, clearAll };
 render();
 
-
-
-
-
 //bullshit fix this
-function drag(e, id){
-  if (e.button !== 0 || state.win[id].max || e.target.closest('button, input, select, table')) return;
+function drag(e, id) {
+  if (e.button !== 0 || state.win[id].max || e.target.closest("button, input, select, table")) return;
 
   const handle = e.currentTarget;
   const from = fit(state.win[id]);
   const startX = e.clientX;
   const startY = e.clientY;
 
-  function move(e){
+  handle.setPointerCapture(e.pointerId); // ← capture: keeps events coming + ends with lostpointercapture
+
+  function move(e) {
     state.win[id].x = from.x + (e.clientX - startX);
     state.win[id].y = from.y + (e.clientY - startY);
     render();
   }
-  function stop(){
-    window.removeEventListener('pointermove', move);
+  function stop() {
+    handle.removeEventListener("pointermove", move); // ← same element it was added to
     commit();
   }
-  handle.addEventListener('pointermove', move);
-  handle.addEventListener('lostpointercapture', stop, {once:true});
-}
 
+  handle.addEventListener("pointermove", move);
+  handle.addEventListener("lostpointercapture", stop, { once: true });
+}
