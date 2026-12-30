@@ -146,8 +146,10 @@ for (const icon of document.querySelectorAll("[data-opens]")) {
 const taskButtons = new Map();
 for (const [id, el] of els) {
   const button = document.createElement('button');
-  button.className = 'task';
-  button.textContent = el.dataset.title;
+  button.className = 'page-tab task';
+  button.innerHTML = el.dataset.icon
+    ? `<img src="/img/icons/${el.dataset.icon}.png" alt="">${el.dataset.title}`
+    : el.dataset.title;
   button.onclick = () => run(id === focused() ? 'minimise' : 'open', id);
   tasks.append(button);
   taskButtons.set(id, button);

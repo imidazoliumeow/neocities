@@ -229,6 +229,7 @@ body {
 #tasks {
   display: flex;
   gap: 4px;
+  height: 100%;
 }
 #start {
   position:fixed;
@@ -242,15 +243,13 @@ body {
 .start-body { display: grid; grid-template-columns: 1fr 130px; gap: 16px; }
 .start-body > * { display: grid; align-content: start; gap: 8px; }
 
-.task[aria-pressed="true"] {
-  font-weight: 700;
+.task {
+  all: unset;
+  box-sizing: border-box;
 }
-.tray {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0 12px;
+.task::before,
+.task::after {
+  content: none; /* 7.css button gloss pseudo-elements: .taskbar's backdrop-filter makes it their containing block, so they cover the whole bar */
 }
 
 #music .window-body {
@@ -456,3 +455,16 @@ body {
 .list .file time { justify-self: start; }
 .list .thumb { width: 16px; height: 16px; }
 .list .thumb::after { display: none; }
+
+
+.page-tab {
+  display: flex; align-items: center; gap: 6px;
+  height: 100%; padding: 0 14px 5px;
+  color: #fff; text-shadow: 0 1px 2px #000;
+  cursor: pointer;
+}
+.page-tab:hover { color: #fff; text-decoration: none; background: #fff2; }
+.page-tab[aria-current], .task[aria-pressed="true"] {
+  background: linear-gradient(#fff6, #fff2); box-shadow: inset 0 0 0 1px #fff6;
+}
+.page-tab img { width: 30px; height: 30px; }

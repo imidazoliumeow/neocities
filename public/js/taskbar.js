@@ -7,13 +7,13 @@ console.log("hi")
 
 const tab = (href, name, image, current) => `
   <a class="page-tab" href="${href}" ${current ? 'aria-current="page"' : ''}>
-    <img src="/img/icons/${image}.png" style="height: 35px; align: center;">${name}</a>`;
+    <img src="/img/icons/${image}.png">${name}</a>`;
 
 document.body.insertAdjacentHTML('beforeend', `
   <div class="taskbar">
     <button class="start" popovertarget="start" aria-label="Start"><img src="/img/kagamicon.png" alt=""></button>
     ${tab('/', 'home', 'computer', here === '')}
-    ${here in FILES ? tab(`/${here}/`, here, 'folder-closed', true) : ''}
+    ${here in FILES ? tab(`/${here}/`, here, 'windows-explorer', true) : ''}
     <span id="tasks"></span>
   </div>
 
