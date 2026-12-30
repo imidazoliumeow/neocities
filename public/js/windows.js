@@ -27,7 +27,7 @@ const state = {
     ...[...els.keys()].filter(id => !saved.order.includes(id)),
   ],
 };
-
+console.log(state)
 // so state looks like this:
 // {
 //   win: {
@@ -52,7 +52,7 @@ function fit({x,y,w,h,max}) {
   if (max) return { x: 0, y: 0, w: W, h: H };
   return { x: clamp(x, 80 - w, W - 80), y: clamp(y, 0, H - 30), w, h };}
 
-const layers = 10
+const layers = 10 //SUBLAYERS
 function render(){
   const front = focused();
   for (const [id, el] of els) {
@@ -62,7 +62,7 @@ function render(){
     el.style.width = r.w + 'px';
     el.style.height = r.h + 'px';
     el.classList.toggle('active', id === front);
-    el.classList.toggle('maximized', w.max);
+    el.classList.toggle('maximised', w.max);
     el.hidden = !visible(id);
     el.querySelector('.is-toggle').ariaLabel = w.max ? 'Restore' : 'Maximize';
     el.style.zIndex = layers+state.order.indexOf(id);
