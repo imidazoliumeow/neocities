@@ -1,9 +1,10 @@
 const BASE = 'https://file.garden/azVphdYiUWq5Zu--/'
 const tracks = [
-  { title: 'Cendrillon', artist: 'dios/signal p feat. Hatsune Miku and Kaito', file: '012 - Cendrillon - sm4410647.mp3' },
+
   { title: 'Whenever - tooi mirai ni yumemiru koufuku -', artist: 'azell aka hidarishita posuto p feat. Megurine Luka', file: '029 - Whenever - tooi mirai ni yumemiru koufuku - - nm7286305.mp3' },
   { title: 'Paradichlorobenzene', artist: 'owata p feat. Kagamine Len', file: '039 - Paradichlorobenzene - sm8269164.mp3' },
   { title: 'En osaka no shitateya', artist: 'aku no p feat. Megurine Luka', file: '045 - En osaka no shitateya - sm9032932.mp3' },
+  { title: 'Cendrillon', artist: 'dios/signal p feat. Hatsune Miku and Kaito', file: '012 - Cendrillon - sm4410647.mp3' },
   { title: 'and taboo ...', artist: 'maya feat. Megurine Luka', file: '046 - and taboo ... - sm9138686.mp3' },
   { title: 'Heavens door', artist: 'peperon p feat. Megurine Luka', file: '047 - Heavens door - sm9195638.mp3' },
   { title: 'Ancient Ring', artist: 'SeikoP feat. Megurine Luka', file: '095 - Ancient Ring - nm11066358.mp3' },
@@ -33,8 +34,8 @@ function openTrack(number) {
   const track = tracks[number];
 
   video.src = BASE + track.file;
-  video.poster = track.cover || '';
-  player.querySelector('.track-title').textContent = track.title;
+  video.poster = BASE + track.file.split(' ').pop().replace('.mp3', '.jpg');
+  player.querySelector('.track-title').textContent = track.file;
 
   previousButton.disabled = (number === 0);
   nextButton.disabled = (number === tracks.length - 1);

@@ -28,7 +28,7 @@ function openTrack(number) {
   const track = tracks[number];
 
   video.src = track.file;
-  video.poster = track.cover || '';
+  video.poster = BASE + track.file.split(' ').pop().replace('.mp3', '.jpg');
   player.querySelector('.track-title').textContent = track.title;
 
   previousButton.disabled = (number === 0);

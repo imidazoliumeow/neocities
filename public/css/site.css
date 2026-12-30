@@ -259,6 +259,17 @@ body {
 #music .window-body {
   flex: none;
   resize: none;
+  filter: saturate(0.35); /* desaturate the player contents only — the glass frame/title bar keep their colour */
+}
+
+/* fade the player controls out after the pointer leaves the music window */
+#music .player .bottom {
+  transition: opacity 0.4s ease;
+}
+#music:not(:hover):not(:focus-within) .player .bottom {
+  opacity: 0;
+  pointer-events: none;
+  transition-delay: 0.5s;
 }
 
 
