@@ -66,8 +66,13 @@ function render() {
     el.classList.toggle("maximised", w.max);
     el.hidden = !visible(id);
     const maxButton = el.querySelector('[data-do="maximise"]');
+
     if (maxButton) maxButton.ariaLabel = w.max ? "Restore" : "Maximize";
     el.style.zIndex = layers + state.order.indexOf(id);
+    const task = taskButtons.get(id);
+
+    task.hidden = !w.open;
+    task.ariaPressed = id === front;
   }
 }
 
@@ -194,4 +199,5 @@ function drag(e, id, [mx, my, mw, mh]) {
 
   handle.addEventListener("pointermove", move);
   handle.addEventListener("lostpointercapture", stop, { once: true });
+
 }

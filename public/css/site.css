@@ -110,6 +110,7 @@ body {
   outline: 1px solid #fff8;
 }
 .icon img {
+  filter: saturate(0.45);
   width: 72px;
   height: 72px;
 }
@@ -149,9 +150,15 @@ body {
 }
 .start img {
   display: block;
-
   width: 32px;
   height: 32px;
+  opacity: 1;
+  filter: saturate(0.55);
+  transition: filter 0.3s ease;
+}
+.start:hover img,
+.start:focus-visible img {
+  filter: saturate(1) brightness(1.15) drop-shadow(0 0 6px #e9edef) drop-shadow(0 0 14px #b5d6f088);
 }
 
 .taskbar {
@@ -164,6 +171,20 @@ body {
   backdrop-filter: blur(3px) saturate(1.4);
   box-shadow: inset 0 1px 0 #ffffff55; /* top highlight line */
   border-top: 1px solid rgba(158, 235, 224, 0.4);
+}
+#tasks {
+  display: flex;
+  gap: 4px;
+}
+.task[aria-pressed="true"] {
+  font-weight: 700;
+}
+.tray {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
 }
 
 #music .window-body {
