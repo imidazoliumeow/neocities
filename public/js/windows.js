@@ -64,11 +64,13 @@ function render(){
     el.classList.toggle('active', id === front);
     el.classList.toggle('maximised', w.max);
     el.hidden = !visible(id);
-    el.querySelector('.is-toggle').ariaLabel = w.max ? 'Restore' : 'Maximize';
+    const maxButton = el.querySelector('[data-do="maximise"]');
+    if (maxButton) maxButton.ariaLabel = w.max ? 'Restore' : 'Maximize';
     el.style.zIndex = layers+state.order.indexOf(id);
   }
 }
 
+render();
 
 
 

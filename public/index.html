@@ -10,18 +10,22 @@
 
   <body>
     <main class="desktop">
-
-      <section class="window win glass" id="notepad" data-rect="430 40 560 480" data-open>
+      <!--  WINDOWS ARE   LEFT TOP WIDTH HEIGHT  dataopen TRUE -->
+        <!-- win CUSTOM FOR RENDERING "window" 7.css-->
+      <section class="window win glass" id="notepad" data-rect="400 200 1000 580" data-open="">
         <div class="title-bar">
           <div class="title-bar-text">welcome.txt - Notepad </div>
           <div class="title-bar-controls">
-            <button aria-label="Minimize"></button>
-            <button aria-label="Maximize"></button>
-            <button aria-label="Close"></button>
+            <!-- CUSTOM BUTTON ATTRIBUTES !!!!-->
+            <button aria-label="Minimize" data-do="minimise"></button>
+            <button aria-label="Maximize" data-do="maximise"></button>
+            <button aria-label="Close" data-do="close"></button>
           </div>
         </div>
         <div class="window-body">
-          hi !!1!!! this is absolutely a intro page for a website which is totally for a serious person. please look at my things thank you.
+          <p>hi !!1!!! this is absolutely a intro page for a website which is totally for a serious person. </p>
+          <p>it's cloudy day outside and i am very happy to be on my comput'r. please look at my things thank you. </p>
+          <p style="text-align: right; margin: 5px;">~imidazoliumeow :: 咪唑喵</p>
           <p>thanks to <a href="https://github.com/7css/7.css" target="_blank">7.css</a></p>
 
         </div>
