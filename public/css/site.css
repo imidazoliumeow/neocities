@@ -1,4 +1,6 @@
+@layer win7, reset, wmp;
 @import url("/vendor/7.css") layer(win7);
+@import url("/wmp11-widget/style.css") layer(wmp11);
 
 @font-face {
   font-family: "Selawik";
@@ -41,13 +43,16 @@
 }
 
 :root {
-  --ui-font:
-    "Segoe UI", "Segoe UI Variable", "Selawik", "Noto Sans", Tahoma, sans-serif;
+  --ui-font: "Segoe UI", "Segoe UI Variable", "Selawik", "Noto Sans", Tahoma, sans-serif;
   --w7-font: 9pt var(--ui-font);
-  --bar:40px;
+  --bar: 40px;
 }
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
 
 body {
   font-family: var(--ui-font);
@@ -60,48 +65,91 @@ body {
   background: url("/img/wallpaper.jpg");
   overflow: hidden;
 }
-.desktop { position: relative; overflow: hidden; }
+.desktop {
+  position: relative;
+  overflow: hidden;
+}
 .icons {
-  position:absolute;
-  inset:16px auto auto 16px;
+  position: absolute;
+  inset: 16px auto auto 16px;
   display: grid;
   grid-template-columns: repeat(3, 96px); /* CHANGE THE 3 IF YOU WANT MORE ICONS PER ROW */
 }
-.icons.right { inset: 16px 160px auto auto;}
-.icon{
-  all:unset;
-  position:relative;
-  display:grid;
-  justify-items:center;
+.icons.right {
+  inset: 16px 160px auto auto;
+}
+.icon {
+  all: unset;
+  position: relative;
+  display: grid;
+  justify-items: center;
   gap: 4px;
   padding: 6px;
   color: #fff;
   text-shadow: 1px 2px 3px #000;
-
 }
 
-.icon::before, .icon::after { content: none; } /* does nothing for icons on left side but it un-styles the icons on the right side because 7.css autostyles them in the layer above */
-.icon:hover, .icon:focus-visible { background: #fff3; outline: 1px solid #fff8; }
-.icon img { width: 72px; height: 72px; }
+.tamagotchi {
+  all: unset;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 6px;
+  color: #fff;
+  text-shadow: 1px 2px 3px #000;
+}
 
-.window { --w7-w-bg: #c75c9c;}
+.icon::before,
+.icon::after {
+  content: none;
+} /* does nothing for icons on left side but it un-styles the icons on the right side because 7.css autostyles them in the layer above */
+.icon:hover,
+.icon:focus-visible {
+  background: #fff3;
+  outline: 1px solid #fff8;
+}
+.icon img {
+  width: 72px;
+  height: 72px;
+}
 
-.win { position: absolute;  display: flex; flex-direction: column; }
-.win > .title-bar { touch-action: none; user-select: none; }
+.window {
+  --w7-w-bg: #c75c9c;
+}
+
+.win {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+}
+.win > .title-bar {
+  touch-action: none;
+  user-select: none;
+}
 .win > .window-body {
-  flex: 1; min-height: 0;
-  display: flex; flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
 }
-.win.maximised { border-radius: 0; }
+.win.maximised {
+  border-radius: 0;
+}
 
 .taskbar {
-  display: flex; align-items: center; gap: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
   color: #fff;
   background: radial-gradient(#ffffff55, #00000033), #966e8180; /* 80 hex = ~50% alpha */
   -webkit-backdrop-filter: blur(3px) saturate(1.4);
   backdrop-filter: blur(3px) saturate(1.4);
-  box-shadow: inset 0 1px 0 #ffffff55;   /* top highlight line */
+  box-shadow: inset 0 1px 0 #ffffff55; /* top highlight line */
   border-top: 1px solid rgba(158, 235, 224, 0.4);
 }
 
-
+#music .window-body {
+  flex: none;
+  resize: none;
+}

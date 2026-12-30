@@ -11,10 +11,10 @@
   <body>
     <main class="desktop">
       <!--  WINDOWS ARE   LEFT TOP WIDTH HEIGHT / OPEN MIN MAX . dataopen TRUE -->
-        <!-- win CUSTOM FOR RENDERING "window" 7.css-->
+      <!-- win CUSTOM FOR RENDERING "window" 7.css-->
       <section class="window win glass" id="notepad" data-rect="400 200 1000 580" data-open="">
         <div class="title-bar" data-drag="">
-          <div class="title-bar-text" >welcome.txt - Notepad </div>
+          <div class="title-bar-text">welcome.txt - Notepad</div>
           <div class="title-bar-controls">
             <!-- CUSTOM BUTTON ATTRIBUTES !!!!-->
             <button aria-label="Minimize" data-do="minimise"></button>
@@ -23,15 +23,76 @@
           </div>
         </div>
         <div class="window-body">
-          <p>hi !!1!!! this is absolutely a intro page for a website which is totally for a serious person. </p>
-          <p>it's cloudy day outside and i am very happy to be on my comput'r. please look at my things thank you. </p>
-          <p style="text-align: right; margin: 5px;">~imidazoliumeow :: 咪唑喵</p>
+          <p>hi !!1!!! this is absolutely a intro page for a website which is totally for a serious person.</p>
+          <p>it's cloudy day outside and i am very happy to be on my comput'r. please look at my things thank you.</p>
+          <p style="text-align: right; margin: 5px">~imidazoliumeow :: 咪唑喵</p>
           <p>thanks to <a href="https://github.com/7css/7.css" target="_blank">7.css</a></p>
-
         </div>
       </section>
 
-      <img src="/img/saya.gif" style="position:fixed;bottom:-28px;left:10%;width:200px;height:auto; z-index:100; image-rendering: pixelated;"  />
+      <section class="window win glass" id="music" data-rect="400 200 250 271" data-open="">
+        <div class="title-bar" data-drag="">
+          <div class="title-bar-text">Windows Media Player</div>
+          <div class="title-bar-controls">
+
+            <button aria-label="Close" data-do="close"></button>
+          </div>
+        </div>
+
+        <div class="window-body player">
+          <video></video>
+
+          <div class="top">
+            <span class="track-title"></span>
+            <button class="show-list" aria-label="Show track list"></button>
+          </div>
+
+          <div class="track-list" hidden></div>
+
+          <div class="bottom">
+            <input
+              class="volume-slider"
+              type="range"
+              min="0"
+              max="1"
+              step="0.01"
+              value="1"
+              aria-label="Volume"
+              hidden
+            />
+            <input class="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek" />
+            <div class="controls">
+              <button class="stop" aria-label="Stop"></button>
+              <button class="previous" aria-label="Previous"></button>
+              <button class="play" aria-label="Play or pause"></button>
+              <button class="next" aria-label="Next"></button>
+              <button class="volume" aria-label="Mute"></button>
+              <button class="volume-arrow" aria-label="Show volume slider"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <img
+        src="/img/saya.gif"
+        style="
+          position: fixed;
+          bottom: -28px;
+          left: 10%;
+          width: 200px;
+          height: auto;
+          z-index: 100;
+          image-rendering: pixelated;
+        "
+      />
+
+      <div
+        class="tamaNOTchi"
+        style="position:fixed;bottom: 40px;px;right:0px;width:160px;height:auto; z-index:0; image-rendering: pixelated;"
+      >
+        <a class="tamagotchi" href="https://tamanotchi.world/41272c">
+          <img src="https://tamanotchi.world/i2/41272" alt="" />tamaNOTchi</a>
+      </div>
     </main>
 
     <nav class="icons">
@@ -39,21 +100,20 @@
       <a class="icon" href="/projects/"> <img src="/img/icons/folder-favorites.png" alt="" />/projects</a>
       <a class="icon" href="/blog/"> <img src="/img/icons/folder-with-folders.png" alt="" />/blog</a>
       <a class="icon" href="/images/"> <img src="/img/icons/folder-pictures.png" alt="" />/images</a>
-      <a class="icon shortcut" href="https://substack.com/@imidazoliumeow"><img src="/img/icons/globe.png" alt="" />/substack</a>
+      <a class="icon shortcut" href="https://substack.com/@imidazoliumeow"
+        ><img src="/img/icons/globe.png" alt="" />/substack</a
+      >
     </nav>
 
     <div class="icons right">
-      <button class="icon" data-opens="player"><img src="/img/icons/disc-music.png" alt="">music</button>
-      <button class="icon" data-opens="notepad"><img src="/img/icons/notepad.png" alt="">notepad</button>
+      <button class="icon" data-opens="music"><img src="/img/icons/disc-music.png" alt="" />music</button>
+      <button class="icon" data-opens="notepad"><img src="/img/icons/notepad.png" alt="" />notepad</button>
     </div>
 
     <div class="taskbar">
-      <button class="start"> start </button>
+      <button class="start">start</button>
       <span id="tasks"></span>
-      <button class="tray"> clock </button>
+      <button class="tray">clock</button>
     </div>
-
-
-
   </body>
 </html>
