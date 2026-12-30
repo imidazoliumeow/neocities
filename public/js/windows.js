@@ -70,8 +70,72 @@ function render(){
   }
 }
 
+
+
+// moves to TOP!!! OF STACK
+function raise(id) {
+  state.order = [...state.order.filter(other => other !== id), id];
+}
+const actions = {
+  open(id) { state.win[id].open = true; state.win[id].min = false; raise(id); },
+  close(id) { state.win[id].open = false; },
+  minimise(id) { state.win[id].min = true; },
+  maximise(id) { state.win[id].max = !state.win[id].max; }
+}
+function commit(){
+  render();
+  save('windows', state);
+}
+// worst shit ever spam commit on every event
+function run(name, id) {
+  if (!els.has(id)) return console.warn(`NO WINDOW "${id}" !!!!`);
+  actions[name](id);
+  commit();
+}
+
+
+
+
+for (const [id, el] of els) {
+  for (const button of el.querySelectorAll('[data-do]')) {
+    button.onclick = () => run(button.dataset.do, id);}
+
+
+    el.querySelector('[data-drag]').onpointerdown = e => drag(e, id);
+}
+for (const icon of document.querySelectorAll('[data-opens]')) {
+  icon.onclick = () => run('open', icon.dataset.opens);
+}
+
+// wm.state.win.notepad has {x,y,w,h,open,min,max} edit this in console then render
+//  wm.clearAll(); location.reload()
+addEventListener('resize', render);
+window.wm = { state, render, clearAll };
 render();
 
 
 
+
+
+//bullshit fix this
+function drag(e, id){
+  if (e.button !== 0 || state.win[id].max || e.target.closest('button, input, select, table')) return;
+
+  const handle = e.currentTarget;
+  const from = fit(state.win[id]);
+  const startX = e.clientX;
+  const startY = e.clientY;
+
+  function move(e){
+    state.win[id].x = from.x + (e.clientX - startX);
+    state.win[id].y = from.y + (e.clientY - startY);
+    render();
+  }
+  function stop(){
+    window.removeEventListener('pointermove', move);
+    commit();
+  }
+  handle.addEventListener('pointermove', move);
+  handle.addEventListener('lostpointercapture', stop, {once:true});
+}
 
