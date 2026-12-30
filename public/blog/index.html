@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>blog</title>
+    <link href="/css/site.css" rel="stylesheet" />
+    <script type="module" src="/js/folder.js"></script>
+  </head>
+  <body data-folder="blog">
+    <main class="window active glass explorer">
+      <div class="title-bar">
+        <div class="title-bar-text"></div>
+        <div class="title-bar-controls">
+          <button aria-label="Minimize" data-go="/"></button>
+          <button aria-label="Maximize" id="fullscreen"></button>
+          <button aria-label="Close" data-go="/"></button>
+        </div>
+      </div>
+
+      <header class="nav-row">
+        <div class="arrows">
+          <button class="orb" id="back" aria-label="Back"></button>
+          <button class="orb" id="forward" aria-label="Forward"></button>
+          <button class="recent" popovertarget="recent" aria-label="Recent folders"></button>
+          <nav popover id="recent" aria-label="Recent folders"></nav>
+        </div>
+        <a class="up" href="/" aria-label="Up to home"><svg viewBox="0 0 16 16"><path d="M8 14V3M3 8l5-5 5 5" /></svg></a>
+        <nav class="address">
+          <img src="/img/icons/folder.png" alt="" />
+          <a href="/">C:</a>
+          <a href="/">imidazoliumeow</a>
+          <a href="" id="here"></a>
+          <button class="refresh" id="refresh" aria-label="Refresh"></button>
+        </nav>
+        <input type="search" id="search" placeholder="Search" aria-label="Search this folder" />
+      </header>
+
+      <div class="window-body panes">
+        <div class="commands">
+          <button data-set="sort:date">Sort by date</button>
+          <button data-set="sort:name">Sort by name</button>
+          <button data-set="view:tiles">Tiles</button>
+          <button data-set="view:list">Details</button>
+        </div>
+
+        <aside class="has-scrollbar"><ul class="tree-view" id="tree"></ul></aside>
+
+        <section class="files has-scrollbar" id="files">
+          <!-- this works rlly nicely -->
+          <a class="file" href="#">
+            <span class="thumb" data-badge="PDF"><img src="/img/icons/blank-file.png" alt="" /></span>
+            <b>example.pdf</b>
+            <small>lorem</small>
+            <i>PDF document</i>
+            <time>2026-12-30</time>
+          </a>
+
+          <a class="file" href="#">
+            <span class="thumb"><img src="/img/icons/text-file.png" alt="" /></span>
+            <b>example.md</b>
+            <small>another fake file</small>
+            <i>Markdown</i>
+            <time>2026-12-30</time>
+          </a>
+
+                    <a class="file" href="#">
+            <span class="thumb" data-badge="PDF"><img src="/img/icons/blank-file.png" alt="" /></span>
+            <b>example.pdf</b>
+            <small>ipsum</small>
+            <i>pdf</i>
+            <time>2026-12-30</time>
+          </a>
+
+                    <a class="file" href="#">
+            <span class="thumb" data-badge="doc"><img src="/img/icons/blank-file.png" alt="" /></span>
+            <b>example.doc</b>
+            <small>test</small>
+            <i>PDF document</i>
+            <time>2026-12-30</time>
+          </a>
+
+
+        </section>
+
+        <footer class="details"><img src="/img/icons/folder.png" alt="" /><span id="count"></span></footer>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Media player</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/7.css@0.21.1/dist/7.css">
+  <link rel="stylesheet" href="style.css"> <!-- must come after 7.css -->
+</head>
+<body>
+
+  <button class="open-player">Open media player</button>
+
+  <div class="window glass active media-window">
+
+    <div class="title-bar">
+      <div class="title-bar-text"><img src="images/icon.png" alt=""></div>
+      <div class="title-bar-controls">
+        <button aria-label="Minimize"></button>
+        <button aria-label="Maximize"></button>
+        <button aria-label="Close"></button>
+      </div>
+    </div>
+
+    <div class="window-body player">
+      <video></video>
+
+      <div class="top">
+        <marquee><span class="track-title"></span></marquee>
+        <button class="show-list" aria-label="Show track list"></button>
+      </div>
+
+      <div class="track-list" hidden></div>
+
+      <div class="bottom">
+        <input class="volume-slider" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume" hidden>
+        <input class="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek">
+        <div class="controls">
+          <button class="stop" aria-label="Stop"></button>
+          <button class="previous" aria-label="Previous"></button>
+          <button class="play" aria-label="Play or pause"></button>
+          <button class="next" aria-label="Next"></button>
+          <button class="volume" aria-label="Mute"></button>
+          <button class="volume-arrow" aria-label="Show volume slider"></button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
