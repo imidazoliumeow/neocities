@@ -21,4 +21,4 @@ so the caveman would have to first de-husk one coconut with no clear motivation,
 
 then they have to realize the water is edible and the coconut shell is weak at the eye holes, poke one hole, try to drink it, but air pressure is stopping the water from flowing out, so they would have to poke yet another hole, drink the water, then finally fully open the coconut.
 
-this is likely a metaphor for life or government or societal structure or something , but i can't fully elucidate the idea
+
