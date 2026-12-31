@@ -1,19 +1,21 @@
+// only change this when you make a new folder. the files come from the tiles in each folder's index.html
+export const FOLDERS = ['articles', 'projects', 'blog', 'images', 'fandom'];
 
-// you literally have to change this manually every time you add a new file, gg
+async function read(folder) {
+  const response = await fetch(`/${folder}/`);
+  if (!response.ok) return [];
+  const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+  return [...page.querySelectorAll('.file')].map(file => ({
+    name: file.querySelector('b').textContent,
+    href: new URL(file.getAttribute('href'), response.url).href.replace(location.origin, ''),   // hewen.pdf -> /articles/hewen.pdf
+    date: file.querySelector('time').textContent,
+  }));
+}
 
-export const FILES = {
-  articles: [{ name: 'hewen.pdf', href: '/articles/hewen.pdf', date: '2026-12-31', desc: 'hewen handufa' },{ name: 'math.html', href: '/mathblog.html', date: '2026-12-27', desc: 'math things' },],
-  projects: [    { name: 'chem.html', href: '/chemblog.html', date: '2026-12-27', desc: 'chemistry things' },],
-  blog: [
-
-
-    { name: 'life.html', href: '/lifeblog.html', date: '2026-12-27', desc: 'de-contextualised thoughts' },
-  ],
-  images: [
-    { name: 'quadric.png', href: '/quadric.png', date: '2026-12-27', desc: 'a quadric' },
-  ],
-  fandom: [],
-};
+export async function findFiles() {
+  const lists = await Promise.all(FOLDERS.map(read));
+  return Object.fromEntries(FOLDERS.map((folder, i) => [folder, lists[i]]));   // { articles: [...], projects: [...], ... }
+}
 
 const KINDS = {
   html: ['html-file', 'Web page'],
@@ -29,3 +31,4 @@ export function describe(file) {
   const [icon, type] = KINDS[ext] ?? ['blank-file', 'File'];
   return { icon: `/img/icons/${icon}.png`, type, badge: ext === 'pdf' ? 'PDF' : '' };
 }
+
