@@ -1,5 +1,5 @@
 import { clearAll } from './store.js';
-import { FILES } from './files.js';;
+import { FOLDERS } from './files.js';;
 
 const here = location.pathname.split('/')[1];
 console.log(here);
@@ -13,13 +13,13 @@ document.body.insertAdjacentHTML('beforeend', `
   <div class="taskbar">
     <button class="start" popovertarget="start" aria-label="Start"><img src="/img/kagamicon.png" alt=""></button>
     ${tab('/', 'home', 'computer', here === '')}
-    ${here in FILES ? tab(`/${here}/`, here, 'windows-explorer', true) : ''}
+    ${FOLDERS.includes(here) ? tab(`/${here}/`, here, 'windows-explorer', true) : ''}
     <span id="tasks"></span>
   </div>
 
   <div popover id="start" class="active">
     <div class="window-body has-space start-body">
-      <nav>${Object.keys(FILES).map(name => `<a href="/${name}/">${name}</a>`).join('')}</nav>
+      <nav>${FOLDERS.map(name => `<a href="/${name}/">${name}</a>`).join('')}</nav>
       <div>
         <a href="https://substack.com/@imidazoliumeow">substack</a>
         <button id="restart">restart</button>

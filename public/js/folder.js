@@ -1,4 +1,4 @@
-import { FILES, describe } from './files.js';
+import { findFiles, describe } from './files.js';
 import './taskbar.js';
 import { load, save } from './store.js';
 
@@ -8,6 +8,7 @@ const state = load('explorer', { sort: 'date', view: 'tiles' });
 const setters = document.querySelectorAll('[data-set]');
 
 
+const FILES = await findFiles();
 console.log(FILES);
 console.log(describe);
 const leaf = file =>
@@ -26,3 +27,4 @@ $('tree').innerHTML = Object.entries(FILES).map(branch).join('');
 
 document.querySelector('[aria-label="Close"]').onclick = () => { location.href = '/'; };
 $('back').onclick = () => { location.href = '/'; };
+$('count').textContent = here;

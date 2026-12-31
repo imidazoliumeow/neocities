@@ -1,6 +1,6 @@
 // opens any .md that's in files.js, like /read.html?f=/articles/triangle.md
 
-import { FILES, describe } from './files.js';
+import { findFiles, describe } from './files.js';
 import './taskbar.js';
 import { marked } from '/vendor/marked.esm.js';
 
@@ -35,6 +35,7 @@ function math([name, [pattern, displayMode]]) {
 }
 
 async function read(path) {
+  const FILES = await findFiles();
   const listed = file => file.href === `/read.html?f=${path}`;
   const folder = Object.keys(FILES).find(name => FILES[name].some(listed));
   if (!folder) return 'no such article';   

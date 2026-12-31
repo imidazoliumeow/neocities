@@ -1,35 +1,21 @@
+// only change this when you make a new folder. the files come from the tiles in each folder's index.html
+export const FOLDERS = ['articles', 'projects', 'blog', 'images', 'fandom'];
 
-// you literally have to change this manually every time you add a new file, gg
+async function read(folder) {
+  const response = await fetch(`/${folder}/`);
+  if (!response.ok) return [];
+  const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+  return [...page.querySelectorAll('.file')].map(file => ({
+    name: file.querySelector('b').textContent,
+    href: new URL(file.getAttribute('href'), response.url).href.replace(location.origin, ''),   // hewen.pdf -> /articles/hewen.pdf
+    date: file.querySelector('time').textContent,
+  }));
+}
 
-export const FILES = {
-  articles: [{ name: 'hewen.pdf', href: '/articles/hewen.pdf', date: '2026-12-31', desc: 'hewen handufa' },
-    { name: 'moduli-space-of-circles.md', href: '/read.html?f=/articles/moduli-space-of-circles.md', date: '2026-03-09', desc: '' },
-    { name: 'cursed-moving-points.md', href: '/read.html?f=/articles/cursed-moving-points.md', date: '2026-02-12', desc: '' },
-    { name: 'triangle.md', href: '/read.html?f=/articles/triangle.md', date: '2025-06-24', desc: '' },
-    { name: 'counting-tangents.md', href: '/read.html?f=/articles/counting-tangents.md', date: '2025-06-23', desc: '' },
-  ],
-  projects: [
-    { name: 'organic-arc.md', href: '/read.html?f=/projects/organic-arc.md', date: '2026-06-15', desc: '' },
-    { name: 'rotovap.md', href: '/read.html?f=/projects/rotovap.md', date: '2025-12-31', desc: '' },
-    { name: 'mechanical-projects.md', href: '/read.html?f=/projects/mechanical-projects.md', date: '2025-09-03', desc: '' },
-    { name: '3d-printer.md', href: '/read.html?f=/projects/3d-printer.md', date: '2025-07-24', desc: '' },
-    { name: 'beaker.md', href: '/read.html?f=/projects/beaker.md', date: '2025-07-21', desc: '' },
-    { name: 'sodium.md', href: '/read.html?f=/projects/sodium.md', date: '2025-07-16', desc: '' },
-    { name: 'sodium-failure.md', href: '/read.html?f=/projects/sodium-failure.md', date: '2025-07-10', desc: '' },
-  ],
-  blog: [
-    { name: 'applied-religion.md', href: '/read.html?f=/blog/applied-religion.md', date: '2025-12-30', desc: '' },
-    { name: 'coconut.md', href: '/read.html?f=/blog/coconut.md', date: '2025-09-27', desc: '' },
-    { name: 'ai.md', href: '/read.html?f=/blog/ai.md', date: '2025-09-03', desc: '' },
-  ],
-  images: [
-    { name: 'quadric.png', href: '/quadric.png', date: '2026-12-27', desc: 'a quadric' },
-  ],
-  fandom: [
-    { name: 'arcaea.md', href: '/read.html?f=/fandom/arcaea.md', date: '2025-11-27', desc: '' },
-    { name: 'vocaloid-nostalgia.md', href: '/read.html?f=/fandom/vocaloid-nostalgia.md', date: '2025-11-02', desc: '' },
-  ],
-};
+export async function findFiles() {
+  const lists = await Promise.all(FOLDERS.map(read));
+  return Object.fromEntries(FOLDERS.map((folder, i) => [folder, lists[i]]));   // { articles: [...], projects: [...], ... }
+}
 
 const KINDS = {
   html: ['html-file', 'Web page'],
