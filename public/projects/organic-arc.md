@@ -21,10 +21,8 @@ workup consisted of cooling and vacuum-filtering off, then a recrystallization f
 
 but esterifications are boring, we've all seen them. decarboxylation time
 
+
 <img src="/cursed distillation.jpg" alt="" style="width:700px;">
 
-this took a bit less than a day and was really not too difficult. procedures consisted of dissolving the p-aminobenzoic acid in anhydrous ethanol, adding a small amount of sulfuric acid (leading to precipitation as the protonated amine), then refluxing for a while until the precipitation clears, indicating the reaction approaching equilibrium.
+dont question the setup 
 
-workup consisted of cooling and vacuum-filtering off, then a recrystallization from ethanol (not shown)
-
-*testing it via self-biological assay proved its efficacy.*
