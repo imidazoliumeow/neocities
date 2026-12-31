@@ -20,7 +20,7 @@ export const FILES = {
   blog: [
     { name: 'applied-religion.md', href: '/read.html?f=/blog/applied-religion.md', date: '2025-12-30', desc: '' },
     { name: 'coconut.md', href: '/read.html?f=/blog/coconut.md', date: '2025-09-27', desc: '' },
-    { name: 'generative-ai.md', href: '/read.html?f=/blog/generative-ai.md', date: '2025-09-03', desc: '' },
+    { name: 'ai.md', href: '/read.html?f=/blog/ai.md', date: '2025-09-03', desc: '' },
   ],
   images: [
     { name: 'quadric.png', href: '/quadric.png', date: '2026-12-27', desc: 'a quadric' },

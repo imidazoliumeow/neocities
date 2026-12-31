@@ -23,3 +23,6 @@ const branch = ([folder, files]) => `
   </li>`;
 
 $('tree').innerHTML = Object.entries(FILES).map(branch).join('');
+
+document.querySelector('[aria-label="Close"]').onclick = () => { location.href = '/'; };
+$('back').onclick = () => { location.href = '/'; };
