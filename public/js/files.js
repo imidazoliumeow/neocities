@@ -2,7 +2,7 @@
 // you literally have to change this manually every time you add a new file, gg
 
 export const FILES = {
-  articles: [{ name: 'math.html', href: '/mathblog.html', date: '2026-12-27', desc: 'math things' },],
+  articles: [{ name: 'hewen.pdf', href: '/articles/hewen.pdf', date: '2026-12-31', desc: 'hewen handufa' },{ name: 'math.html', href: '/mathblog.html', date: '2026-12-27', desc: 'math things' },],
   projects: [    { name: 'chem.html', href: '/chemblog.html', date: '2026-12-27', desc: 'chemistry things' },],
   blog: [
 
