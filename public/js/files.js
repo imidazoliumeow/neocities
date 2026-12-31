@@ -2,7 +2,12 @@
 // you literally have to change this manually every time you add a new file, gg
 
 export const FILES = {
-  articles: [{ name: 'hewen.pdf', href: '/articles/hewen.pdf', date: '2026-12-31', desc: 'hewen handufa' },{ name: 'math.html', href: '/mathblog.html', date: '2026-12-27', desc: 'math things' },],
+  articles: [{ name: 'hewen.pdf', href: '/articles/hewen.pdf', date: '2026-12-31', desc: 'hewen handufa' },
+    { name: 'moduli-space-of-circles.md', href: '/read.html?f=/articles/moduli-space-of-circles.md', date: '2026-03-09', desc: '' },
+    { name: 'cursed-moving-points.md', href: '/read.html?f=/articles/cursed-moving-points.md', date: '2026-02-12', desc: '' },
+    { name: 'triangle.md', href: '/read.html?f=/articles/triangle.md', date: '2025-06-24', desc: '' },
+    { name: 'counting-tangents.md', href: '/read.html?f=/articles/counting-tangents.md', date: '2025-06-23', desc: '' },
+  ],
   projects: [    { name: 'chem.html', href: '/chemblog.html', date: '2026-12-27', desc: 'chemistry things' },],
   blog: [
 
@@ -29,3 +34,4 @@ export function describe(file) {
   const [icon, type] = KINDS[ext] ?? ['blank-file', 'File'];
   return { icon: `/img/icons/${icon}.png`, type, badge: ext === 'pdf' ? 'PDF' : '' };
 }
+
