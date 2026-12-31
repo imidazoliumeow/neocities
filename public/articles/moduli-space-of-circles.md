@@ -1,5 +1,7 @@
 # Moduli space of circles
 
+<sub style="color:#6d6d6d;">*check out [geometriamafia.xyz](geometriamafia.xyz), the idea for this post was fully developed with the awesome people there*</sub>
+
 Through the Veronese map we have a map from all conics in $\mathbb{P}^2$ to all hyperplanes in $\mathbb{P}^5$. The subspace of all circles in this $\mathbb{P}^5$ will be all hyperplanes through two fixed points. By intersection of these hyperplanes with another arbitrary hyperplane, we obtain a correspondence between all circles in $\mathbb{P}^2$ to all hyperplanes in $\mathbb{P}^3$, and then by taking projective duality, we can view a point in $\mathbb{P}^3$ as a circle.
 
 We can also explicitly construct this map by $Ax^2 + Ay^2 + Dxz + Eyz + Fz^2 = 0 \to (A:D:E:F) \in \mathbb{P}^3$.
