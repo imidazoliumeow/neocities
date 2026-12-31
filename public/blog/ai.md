@@ -16,4 +16,4 @@ As of today, many AI language models have a bias to reach a spiritual attractor 
 
 So maybe the best practice of "mental hygiene" when dealing with AI output is to treat any high-dimensional output as a cognitohazard and try to avoid being exposed to it excessively. Low-dimensional output should likely not have this hypothetical effect, maybe?.
 
-using AI in conversations also ruins the proof of work inherent in human responses
+
