@@ -494,3 +494,4 @@ body {
 .article h2 { font-size: larger; font-weight: 500; color: var(--ink); }
 .article h3 { font-size: large; font-weight: 400; color: var(--ink); }
 .article img { max-width: 100%; }
+.article blockquote { margin-left: 0; padding-left: 14px; border-left: 3px solid var(--pick-line); }
