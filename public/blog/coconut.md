@@ -1,4 +1,4 @@
-# Imagine being the first person to attempt to open a coconut.
+# coconut
 
 *09/27/2025*
 
@@ -9,7 +9,7 @@ It's crazy people discovered you can eat these large green bowling ball-sized fa
 
 <div style="clear:both;"></div>
 
-*for context: coconuts in the raw state are surrounded by a fibrous husk, then a hard shell with three weak eye holes (very like a bowling ball), then coconut meat and water in the inside.*
+
 
 if you are in the neolithic period there are two main ways to open a coconut, you either hit it with a heavy rock or you poke through one of the eye holes with a sharpened rock.
 
